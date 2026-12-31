@@ -1,0 +1,4 @@
+# Analysis overrides for powdllzf.xex.dll.
+
+[functions]
+0x89723C3C = { name = "sub_89723C3C" } # <- 0x89723C8C

@@ -1,0 +1,5 @@
+# Analysis overrides for CardsDLLzf.xex.dll.
+
+[functions]
+0x891C3B20 = { name = "sub_891C3B20" } # <- 0x8918CD04
+0x891C3B50 = { name = "sub_891C3B50" } # <- 0x8918CD34

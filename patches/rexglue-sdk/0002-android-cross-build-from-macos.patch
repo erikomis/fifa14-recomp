@@ -1,0 +1,54 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c9dfc174..6d6f7133 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,7 +1,7 @@
+ # ReXGlue SDK - Xbox 360 Recompilation Toolkit
+ cmake_minimum_required(VERSION 3.25)
+ 
+-if(APPLE)
++if(APPLE AND NOT DEFINED ANDROID_ABI)
+     set(REXGLUE_LANGUAGES C CXX OBJC OBJCXX)
+ else()
+     set(REXGLUE_LANGUAGES C CXX)
+diff --git a/cmake/rexglue_install.cmake b/cmake/rexglue_install.cmake
+index a0033138..09b25a27 100644
+--- a/cmake/rexglue_install.cmake
++++ b/cmake/rexglue_install.cmake
+@@ -96,7 +96,7 @@ if(REXGLUE_USE_D3D12)
+     )
+ endif()
+ 
+-if(APPLE AND REXGLUE_USE_VULKAN)
++if(APPLE AND REXGLUE_USE_VULKAN AND TARGET MoltenVK::MoltenVK)
+     install(FILES "$<TARGET_FILE:Vulkan::Loader>"
+         DESTINATION ${CMAKE_INSTALL_LIBDIR}
+         CONFIGURATIONS Release
+diff --git a/thirdparty/CMakeLists.txt b/thirdparty/CMakeLists.txt
+index 2d6ae973..d158f764 100644
+--- a/thirdparty/CMakeLists.txt
++++ b/thirdparty/CMakeLists.txt
+@@ -64,7 +64,7 @@ if(REXGLUE_BUILD_TESTS)
+ endif()
+ 
+ foreach(submodule ${REQUIRED_SUBMODULES})
+-    if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${submodule}/.git")
++    if(NOT IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/${submodule}")
+         message(FATAL_ERROR
+             "Git submodule '${submodule}' is not initialized.\n"
+             "Please run: git submodule update --init --recursive\n"
+@@ -213,9 +213,11 @@ if(REXGLUE_USE_VULKAN)
+         add_subdirectory(vulkan-loader EXCLUDE_FROM_ALL)
+         set_target_properties(vulkan PROPERTIES EXCLUDE_FROM_ALL FALSE)
+ 
+-        set(MVK_BUILD_SHADER_CONVERTER_TOOL OFF CACHE BOOL "" FORCE)
+-        set(MVK_EXCLUDE_SPIRV_TOOLS ON CACHE BOOL "" FORCE)
+-        add_subdirectory(moltenvk)
++        if(NOT REXGLUE_SKIP_MOLTENVK)
++            set(MVK_BUILD_SHADER_CONVERTER_TOOL OFF CACHE BOOL "" FORCE)
++            set(MVK_EXCLUDE_SPIRV_TOOLS ON CACHE BOOL "" FORCE)
++            add_subdirectory(moltenvk)
++        endif()
+     endif()
+ endif()
+ 

@@ -1,0 +1,7 @@
+# Shared ReXGlue code generation options for FIFA 14 (Xbox 360).
+# non_argument_as_local MUST stay false: EA's FIFA engine passes r12 across calls.
+
+ctr_as_local = true
+xer_as_local = true
+cr_as_local = true
+non_argument_as_local = false

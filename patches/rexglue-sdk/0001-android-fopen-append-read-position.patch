@@ -1,0 +1,21 @@
+--- a/src/core/filesystem_posix.cpp
++++ b/src/core/filesystem_posix.cpp
+@@ -132,7 +132,17 @@
+ }
+ 
+ FILE* OpenFile(const std::filesystem::path& path, const std::string_view mode) {
+-  return fopen(path.c_str(), std::string(mode).c_str());
++  FILE* file = fopen(path.c_str(), std::string(mode).c_str());
++  // "a+": glibc starts reading at the beginning of the file, but Android's
++  // Bionic puts the read position at the end. The shader/pipeline storage reads
++  // its header right after opening with "a+b", so on Android every launch saw
++  // an empty file and wiped the cache (all pipelines recompiled each session,
++  // hitching in the match). Writes still go to the end (O_APPEND).
++  if (file && mode.find('a') != std::string_view::npos &&
++      mode.find('+') != std::string_view::npos) {
++    rex_fseeko64(file, 0, SEEK_SET);
++  }
++  return file;
+ }
+ 
+ bool Seek(FILE* file, int64_t offset, int origin) {

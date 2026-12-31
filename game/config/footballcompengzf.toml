@@ -1,0 +1,4 @@
+# Analysis overrides for FootballCompEngzf.xex.dll.
+
+[functions]
+0x8805EFFC = { name = "sub_8805EFFC" } # <- 0x8805F04C

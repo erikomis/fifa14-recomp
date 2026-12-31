@@ -1,0 +1,29 @@
+# ReXGlue codegen manifest for FIFA 14 (Xbox 360, Title ID 0x454109C3)
+
+[project]
+name = "fifa14"
+sdk_version = "0.10.0"
+game_root = "../local_game"
+
+[entrypoint]
+file_path = "../local_game/default.xex"
+out_directory_path = "generated/default"
+includes = ["config/codegen_options.toml", "config/default.toml", "config/default_pointers.toml"]
+
+[[modules]]
+guest_path = "cardsdllzf.xex.dll"
+file_path = "../local_game/CardsDLLzf.xex.dll"
+out_directory_path = "generated/cardsdllzf_xex"
+includes = ["config/codegen_options.toml", "config/cardsdllzf.toml", "config/cardsdllzf_pointers.toml"]
+
+[[modules]]
+guest_path = "dlc/dlc_footballcompeng/dlc/footballcompeng/footballcompengzf.xex.dll"
+file_path = "../local_game/dlc/dlc_FootballCompEng/dlc/FootballCompEng/FootballCompEngzf.xex.dll"
+out_directory_path = "generated/footballcompengzf_xex"
+includes = ["config/codegen_options.toml", "config/footballcompengzf.toml", "config/footballcompengzf_pointers.toml"]
+
+[[modules]]
+guest_path = "dlc/dlc_powdll/dlc/powdll/powdllzf.xex.dll"
+file_path = "../local_game/dlc/dlc_powdll/dlc/powdll/powdllzf.xex.dll"
+out_directory_path = "generated/powdllzf_xex"
+includes = ["config/codegen_options.toml", "config/powdllzf.toml", "config/powdllzf_pointers.toml"]

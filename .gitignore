@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# NOTHING FROM THE GAME GOES IN THIS REPOSITORY.
+# Everything below is generated locally from the player's own copy.
+# ---------------------------------------------------------------------------
+
+# Game media and executables
+*.iso
+*.ISO
+*.xex
+*.XEX
+*.xex.dll
+*.rar
+*.zip
+*.7z
+/local_game/
+/game-data/
+
+# Code recompiled from the game's executables
+/generated/
+/game/generated/
+
+# Build and packaging output
+/build/
+/out/
+/dist/
+/game/out/
+**/build/
+*.apk
+*.aab
+*.so
+*.dylib
+*.a
+*.o
+*.dSYM/
+
+# Signing keys, device settings, logs, captures, saves
+*.keystore
+*.jks
+fifa14.toml
+*.log
+*.ppm
+*.png.raw
+saves/
+
+# Third-party checkouts (see README)
+/reference/
+
+# Local tooling and editor / OS noise
+/.github/
+/.claude/
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+*.pyc

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "FIFA 14",
+  "system": "Xbox 360",
+  "type": "recomp",
+  "original": {
+    "serial": "454109C3"
+  },
+  "status": "in-progress",
+  "targets": [
+    "Android"
+  ],
+  "toolchain": "ReXGlue",
+  "notes": "Early alpha, tested on one Android tablet. No game data included."
+}

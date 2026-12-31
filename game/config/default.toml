@@ -1,0 +1,16 @@
+# Analysis overrides for FIFA 14 default.xex (Title ID 0x454109C3, Media ID 0x21C7EF7C).
+# Tail-jump targets missed by automatic discovery (reached only via `b`, not `bl`).
+
+[functions]
+0x82502CC8 = { name = "sub_82502CC8" } # <- 0x82F5C918
+0x82507898 = { name = "sub_82507898" } # <- 0x82F592C0
+0x825315F8 = { name = "sub_825315F8" } # <- 0x8253170C
+0x82537F50 = { name = "sub_82537F50" } # <- 0x8254554C
+0x8257C900 = { name = "sub_8257C900" } # <- 0x8252E444
+0x82781C38 = { name = "sub_82781C38" } # <- 0x835FFDD8
+0x8280A308 = { name = "sub_8280A308" } # <- 0x82F5C820
+0x8308AF50 = { name = "sub_8308AF50" } # <- 0x8344F210
+0x8316C5C8 = { name = "sub_8316C5C8" } # <- 0x830633DC
+0x8371F088 = { name = "sub_8371F088" } # <- 0x8371F3BC, 0x8371F0A0
+0x83761CF0 = { name = "sub_83761CF0" } # <- 0x83790450
+0x83B33D30 = { name = "sub_83B33D30" } # <- 0x83B33D4C
